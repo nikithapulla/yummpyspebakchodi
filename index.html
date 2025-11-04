@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yummpys pe bakchodi</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the Poppins font */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Simple pulse animation for offers */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        /* Hide scrollbar for cart items */
+        #cart-items-list::-webkit-scrollbar {
+            display: none;
+        }
+        #cart-items-list {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-lg sticky top-0 z-40">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Website Title -->
+            <h1 class="text-2xl md:text-3xl font-extrabold text-teal-400">
+                <a href="#">yummpys pe bakchodi</a>
+            </h1>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#menu" class="text-gray-300 hover:text-teal-400 font-semibold">Menu</a>
+                <a href="#offers" class="text-gray-300 hover:text-teal-400 font-semibold">Offers</a>
+                <a href="#activities" class="text-gray-300 hover:text-teal-400 font-semibold">Activities</a>
+            </div>
+            
+            <!-- Cart Button -->
+            <button id="cart-icon-btn" class="relative p-2 rounded-full text-gray-300 hover:bg-gray-700 focus:outline-none">
+                <!-- Cart SVG Icon -->
+                <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c.51 0 .962-.34 1.087-.835l3.879-11.638c.114-.336-.016-.713-.298-.94a.99A.99 0 0021 3H2.25l1.002 4.741c.11.52.562.89 1.087.89h12.162M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c.51 0 .962-.34 1.087-.835l3.879-11.638c.114-.336-.016-.713-.298-.94a.99A.99 0 0021 3H2.25l1.002 4.741c.11.52.562.89 1.087.89h12.162" />
+                </svg>
+                <!-- Cart Item Count Badge -->
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Offers Section -->
+        <section id="offers" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-6 text-teal-300">Today's Bakchodi (Offers)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Offer 1 -->
+                <div class="bg-gradient-to-r from-purple-700 to-indigo-700 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Noodles + Rice Combo</h3>
+                    <p class="text-lg">Any Noodles + Any Fried Rice for ₹139</p>
+                </div>
+                <!-- Offer 2 -->
+                <div class="bg-gradient-to-r from-teal-600 to-cyan-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Full Meal Deal</h3>
+                    <p class="text-lg">Noodles + Fried Rice + Drink for ₹159</p>
+                </div>
+                <!-- Offer 3 -->
+                <div class="bg-gradient-to-r from-red-600 to-pink-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Rolls & Dessert</h3>
+                    <p class="text-lg">2 Rolls + Free Chocobar</p>
+                </div>
+                <!-- Offer 4 -->
+                <div class="bg-gradient-to-r from-green-600 to-emerald-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Starters Special</h3>
+                    <p class="text-lg">Any 3 Starters + Mojito FREE</p>
+                </div>
+                <!-- Offer 5 -->
+                <div class="bg-gradient-to-r from-yellow-600 to-orange-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-2">Maggi Madness</h3>
+                    <p class="text-lg">3 Fried Maggi + Drink of your choice FREE</p>
+                </div>
+                <!-- Offer 6 -->
+                <div class="bg-gradient-to-r from-blue-700 to-cyan-700 text-white p-6 rounded-lg shadow-lg md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-2">Ultimate Bakchodi Combo</h3>
+                    <p class="text-lg">Chilli Chicken/Veg Manchurian + (Veg/Chicken Noodles OR Fried Rice) + Drink of your choice</p>
+                </div>
+                <!-- Offer 7 (New) -->
+                <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 rounded-lg shadow-lg md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-2">Classic Combo</h3>
+                    <p class="text-lg">Chicken Fried Rice + Chilli Chicken</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Menu</h2>
+            <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu items will be injected here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+            <h2 class="text-3xl font-bold mb-6">Extra Activities</h2>
+            <p class="text-lg text-gray-300 mb-4">It's not just food, it's a vibe. Join us for:</p>
+            <ul class="space-y-3 text-xl">
+                <li class="font-semibold">🎧 <span class="text-purple-400">DJ Night</span></li>
+                <li class="font-semibold">📸 <span class="text-teal-400">Polaroids</span></li>
+                <li class="font-semibold">🎸 <span class="text-green-400">Jam Session</span></li>
+                <li class="font-semibold">🎨 <span class="text-yellow-400">Scratch Art</span></li>
+                <li class="font-semibold">🎁 <span class="text-pink-400">Freebies!! ( Golden Ticket)</span></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 text-center p-6 mt-12">
+        <p>&copy; 2025 yummpys pe bakchodi. All rights reserved. (Probably)</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-gray-800 w-full max-w-md rounded-lg shadow-xl overflow-hidden text-gray-100">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-4 border-b border-gray-700">
+                <h3 class="text-2xl font-bold">Your Cart</h3>
+                <button id="close-cart-btn" class="text-gray-400 hover:text-white">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Cart Items -->
+            <div id="cart-items-list" class="p-4 max-h-96 overflow-y-auto">
+                <!-- Cart items will be injected here -->
+            </div>
+
+            <!-- Gemini Advisor Section -->
+            <div id="gemini-advisor" class="p-4 border-t border-gray-700 hidden">
+                <button id="gemini-btn" class="w-full bg-purple-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-700 transition duration-300 flex items-center justify-center disabled:opacity-50">
+                    ✨ Get Bakchodi Advisor's Take ✨
+                </button>
+                <div id="gemini-loading" class="mt-4 text-center text-teal-400 hidden">
+                    <p>Consulting the spirits of bakchodi...</p>
+                </div>
+                <div id="gemini-response" class="mt-4 p-3 bg-gray-700 rounded-lg text-gray-300 italic hidden">
+                    <!-- Gemini response will be injected here -->
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div classs="p-4 border-t border-gray-700 bg-gray-800">
+                <div class="flex justify-between items-center p-4">
+                    <span class="text-xl font-bold">Total:</span>
+                    <span id="cart-total" class="text-xl font-bold">₹0</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-teal-600 text-white font-bold py-3 px-4 hover:bg-teal-700 transition duration-300">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-xl text-center relative max-w-sm w-full">
+            <!-- Close Button -->
+            <button id="close-payment-btn" class="absolute -top-3 -right-3 bg-red-600 text-white w-8 h-8 rounded-full font-bold text-lg flex items-center justify-center shadow-lg hover:bg-red-700">&times;</button>
+            
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Scan & Pay</h3>
+            <p class="text-gray-700 mb-2">Scan with any UPI App</p>
+            
+            <!-- QR Code Image -->
+            <img id="qr-code-img" src="https://i.imgur.com/gA3tG0r.png" alt="PhonePe QR Code" class="w-full max-w-xs mx-auto rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffffff/333333?text=QR+Code'; this.alt='QR Code Placeholder'">
+            
+            <p class="text-gray-900 font-bold text-lg mt-4">Total: <span id="payment-total" class="text-purple-700">₹0</span></p>
+            
+            <p class="text-sm text-gray-600 mt-4">After payment, please show the confirmation screen to the staff.</p>
+        </div>
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. DEFINE MENU DATA ---
+            // Data extracted from the PDF
+            const menuData = {
+                "Starters": [
+                    { name: "Chilli Chicken", price: 120 },
+                    { name: "Chicken 65", price: 120 },
+                    { name: "Chicken Manchurian", price: 120 },
+                    { name: "Chicken Lollipop", price: 120 }
+                ],
+                "OMELETTES": [
+                    { name: "Masala", price: 45 },
+                    { name: "Cheese", price: 70 },
+                    { name: "Bread", price: 55 },
+                    { name: "Chicken Cheese", price: 90 }
+                ],
+                "COMBO": [
+                    { name: "Veg Rice + Veg Noodles", price: 110 },
+                    { name: "Veg Noodles + Chilli Noodles", price: 110 },
+                    { name: "Chicken Noodles + Chilli Chicken", price: 130 },
+                    { name: "Chicken Rice + Chilli Chicken", price: 130 }
+                ],
+                "NOODLES": [
+                    { name: "Veg", price: 70 },
+                    { name: "Mushroom", price: 90 },
+                    { name: "Egg", price: 80 },
+                    { name: "Chicken", price: 90 }
+                ],
+                "FRIED RICE": [
+                    { name: "Veg", price: 70 },
+                    { name: "Mushroom", price: 90 },
+                    { name: "Egg", price: 80 },
+                    { name: "Chicken", price: 90 }
+                ],
+                "FRIES": [
+                    { name: "French", price: 65 },
+                    { name: "Masala", price: 85 },
+                    { name: "Peri Peri", price: 85 },
+                    { name: "Butter Garlic", price: 99 }
+                ],
+                "ROLLS": [
+                    { name: "Paneer Makhani", price: 75 },
+                    { name: "Paneer Kadai", price: 75 },
+                    { name: "Paneer Tikka", price: 90 },
+                    { name: "Paneer Chettinad", price: 90 },
+                    { name: "Chicken Makhani", price: 90 },
+                    { name: "Chicken Kadai", price: 90 },
+                    { name: "Chicken Tikka", price: 99 },
+                    { name: "Chicken Chettinad", price: 99 }
+                ],
+                "Maggie": [
+                    { name: "Classic", price: 40 },
+                    { name: "Masala", price: 45 },
+                    { name: "Cheese", price: 50 },
+                    { name: "Vegetable", price: 60 },
+                    { name: "Egg", price: 60 },
+                    { name: "Paneer", price: 70 },
+                    { name: "Chicken", price: 80 }
+                ],
+                "FRIED MAGGI": [
+                    { name: "Veg", price: 60 },
+                    { name: "Paneer", price: 70 },
+                    { name: "Egg", price: 60 },
+                    { name: "Chicken", price: 70 }
+                ],
+                "SANDWICH": [
+                    { name: "Paneer", price: 70 },
+                    { name: "Chicken", price: 80 }
+                ],
+                "RICE BOWL": [
+                    { name: "Paneer Makhani", price: 110 },
+                    { name: "Paneer Kadai", price: 110 },
+                    { name: "Paneer Tandoori", price: 110 },
+                    { name: "Paneer Tikka", price: 125 },
+                    { name: "Paneer Chettinad", price: 125 },
+                    { name: "Chicken Makhani", price: 130 },
+                    { name: "Chicken Kadai", price: 130 },
+                    { name: "Chicken Tandoori", price: 130 },
+                    { name: "Chicken Andhra", price: 130 },
+                    { name: "Chicken Chettinad", price: 130 },
+                    { name: "Chicken Biryani", price: 130 }
+                ]
+            };
+
+            // --- 2. STATE & DOM ELEMENTS ---
+            let cart = []; // Array to store cart items
+            const menuContainer = document.getElementById('menu-container');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartIconBtn = document.getElementById('cart-icon-btn');
+            const cartItemsList = document.getElementById('cart-items-list');
+            const cartTotalEl = document.getElementById('cart-total');
+            const cartCountEl = document.getElementById('cart-count');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            // Payment Modal elements
+            const paymentModal = document.getElementById('payment-modal');
+            const closePaymentBtn = document.getElementById('close-payment-btn');
+            const paymentTotalEl = document.getElementById('payment-total');
+            const qrCodeImg = document.getElementById('qr-code-img');
+
+            // Gemini elements
+            const geminiAdvisorSection = document.getElementById('gemini-advisor');
+            const geminiBtn = document.getElementById('gemini-btn');
+            const geminiLoading = document.getElementById('gemini-loading');
+            const geminiResponse = document.getElementById('gemini-response');
+
+            // --- 3. FUNCTIONS ---
+
+            /**
+             * Fetches a response from the Gemini API with exponential backoff.
+             */
+            async function fetchWithRetry(apiUrl, payload, retries = 3, delay = 1000) {
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.ok) {
+                            return await response.json();
+                        } else {
+                            // Don't log 429 (throttling) as an error, just retry
+                            if (response.status !== 429) {
+                                console.error(`API request failed with status ${response.status}:`, await response.text());
+                            }
+                        }
+                    } catch (error) {
+                        console.error("Network error during API request:", error);
+                    }
+                    // Wait with exponential backoff
+                    await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                }
+                throw new Error("API request failed after multiple retries.");
+            }
+
+            /**
+             * Calls the Gemini API to get a creative response.
+             */
+            async function callGeminiApi(userQuery, systemPrompt) {
+                const apiKey = ""; // Leave as-is, will be handled by the environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                try {
+                    const result = await fetchWithRetry(apiUrl, payload);
+                    const candidate = result.candidates?.[0];
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        return candidate.content.parts[0].text;
+                    } else {
+                        return "The Advisor is speechless. Maybe your order is too powerful?";
+                    }
+                } catch (error) {
+                    console.error("Error calling Gemini API:", error);
+                    return "The Advisor is on a break. Try again in a moment.";
+                }
+            }
+
+            /**
+             * Handles the click event for the Gemini Advisor button.
+             */
+            async function handleGeminiClick() {
+                geminiLoading.classList.remove('hidden');
+                geminiResponse.classList.add('hidden');
+                geminiBtn.disabled = true;
+
+                const itemNames = cart.map(item => item.name).join(', ');
+                
+                if (!itemNames) {
+                    geminiLoading.classList.add('hidden');
+                    geminiBtn.disabled = false;
+                    return;
+                }
+
+                const systemPrompt = "Act as a funny, quirky 'Bakchodi Advisor' for a restaurant called 'yummpys pe bakchodi'.";
+                const userQuery = `A customer has these items in their cart: ${itemNames}. Write a short, single-paragraph comment (2-3 sentences) about their order. It could be a roast, a compliment, or a weirdly funny suggestion. Keep it in the 'bakchodi' (fun, mischievous) spirit.`;
+
+                const responseText = await callGeminiApi(userQuery, systemPrompt);
+
+                geminiResponse.textContent = responseText;
+                geminiResponse.classList.remove('hidden');
+                geminiLoading.classList.add('hidden');
+                geminiBtn.disabled = false;
+            }
+
+
+            /**
+             * Renders all menu categories and items onto the page
+             */
+            function renderMenu() {
+                let html = '';
+                for (const category in menuData) {
+                    html += `
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-teal-900/50">
+                            <h3 class="text-2xl font-bold mb-4 text-teal-400">${category}</h3>
+                            <ul class="space-y-4">
+                    `;
+                    
+                    menuData[category].forEach(item => {
+                        html += `
+                            <li class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-lg font-semibold">${item.name}</p>
+                                    <p class="text-md text-gray-400">₹${item.price}</p>
+                                </div>
+                                <button class="add-to-cart-btn bg-teal-600 text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-teal-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-opacity-50"
+                                    data-name="${item.name}" data-price="${item.price}">
+                                    Add
+                                </button>
+                            </li>
+                        `;
+                    });
+
+                    html += `</ul></div>`;
+                }
+                menuContainer.innerHTML = html;
+            }
+
+            /**
+             * Adds an item to the cart or increments its quantity
+             */
+            function addToCart(name, price) {
+                const existingItem = cart.find(item => item.name === name);
+                
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+                updateCartDisplay();
+            }
+
+            /**
+             * Changes the quantity of an item in the cart
+             */
+            function changeQuantity(name, change) {
+                const item = cart.find(item => item.name === name);
+                
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        // Remove item if quantity is 0 or less
+                        cart = cart.filter(cartItem => cartItem.name !== name);
+                    }
+                }
+                updateCartDisplay();
+            }
+
+            /**
+             * Updates the cart modal UI (items, total, count)
+             */
+            function updateCartDisplay() {
+                // Clear current list
+                cartItemsList.innerHTML = '';
+                
+                let total = 0;
+                let totalItems = 0;
+
+                if (cart.length === 0) {
+                    cartItemsList.innerHTML = '<p class="text-gray-400 text-center">Your cart is empty. Add some bakchodi!</p>';
+                    geminiAdvisorSection.classList.add('hidden'); // Hide Gemini section if cart is empty
+                    geminiResponse.classList.add('hidden');
+                } else {
+                    geminiAdvisorSection.classList.remove('hidden'); // Show Gemini section if cart has items
+                    cart.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        totalItems += item.quantity;
+
+                        cartItemsList.innerHTML += `
+                            <div class="flex justify-between items-center mb-4 pb-2 border-b border-gray-700">
+                                <div>
+                                    <h4 class="font-semibold">${item.name}</h4>
+                                    <p class="text-sm text-gray-400">₹${item.price}</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="changeQuantity('${item.name}', -1)" class="px-2 py-0.5 bg-gray-600 text-white rounded-md font-bold hover:bg-gray-500">-</button>
+                                    <span class="w-6 text-center">${item.quantity}</span>
+                                    <button onclick="changeQuantity('${item.name}', 1)" class="px-2 py-0.5 bg-gray-600 text-white rounded-md font-bold hover:bg-gray-500">+</button>
+                                </div>
+                                <span class="font-semibold">₹${itemTotal}</span>
+                            </div>
+                        `;
+                    });
+                }
+                
+                // Update total price and item count badge
+                cartTotalEl.textContent = `₹${total}`;
+                paymentTotalEl.textContent = `₹${total}`; // Update payment modal total
+                cartCountEl.textContent = totalItems;
+                cartCountEl.classList.toggle('hidden', totalItems === 0);
+            }
+
+            /**
+             * Toggles the cart modal visibility
+             */
+            function toggleCartModal() {
+                cartModal.classList.toggle('hidden');
+            }
+
+            /**
+             * Shows the payment modal and hides the cart modal
+             */
+            function showPaymentModal() {
+                if (cart.length === 0) {
+                    // You could show a message here, but for now we just won't open the modal
+                    return; 
+                }
+                // Use the image you uploaded
+                // IMPORTANT: Replace this placeholder URL with a direct link to your QR code image
+                // For example, you can upload your QR code to a service like imgur.com and paste the link here.
+                qrCodeImg.src = "https://i.imgur.com/gA3tG0r.png"; // This is a placeholder of your QR code
+                
+                cartModal.classList.add('hidden');
+                paymentModal.classList.remove('hidden');
+            }
+
+            /**
+             * Hides the payment modal
+             */
+            function hidePaymentModal() {
+                paymentModal.classList.add('hidden');
+            }
+
+
+            // --- 4. EVENT LISTENERS ---
+
+            // Render the menu when the page loads
+            renderMenu();
+
+            // Open/Close cart modal
+            cartIconBtn.addEventListener('click', toggleCartModal);
+            closeCartBtn.addEventListener('click', toggleCartModal);
+            
+            // Checkout and Payment Modal listeners
+            checkoutBtn.addEventListener('click', showPaymentModal);
+            closePaymentBtn.addEventListener('click', hidePaymentModal);
+
+            // Gemini button listener
+            geminiBtn.addEventListener('click', handleGeminiClick);
+            
+            // Event delegation for "Add to Cart" buttons
+            menuContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart-btn')) {
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    addToCart(name, price);
+                    
+                    // Button feedback
+                    e.target.textContent = 'Added!';
+                    e.target.classList.add('bg-green-600');
+                    setTimeout(() => {
+                        e.target.textContent = 'Add';
+                        e.target.classList.remove('bg-green-600');
+                    }, 1000);
+                }
+            });
+
+            // Make quantity functions globally accessible for inline onclick
+            window.changeQuantity = changeQuantity;
+
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
